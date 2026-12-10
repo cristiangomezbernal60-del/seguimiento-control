@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento y Control</title>
+<meta name="theme-color" content="#16a34a">
+<meta name="apple-mobile-web-app-title" content="Seguimiento">
+<link rel="icon" type="image/png" sizes="32x32" href="icono-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icono-16.png">
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #0f1512; color: #e9f5ee; text-align: center; }
+  main { padding: 32px 24px; max-width: 420px; }
+  img { width: 112px; height: 112px; filter: drop-shadow(0 8px 20px rgba(22,163,74,.45)); }
+  h1 { font-size: 26px; margin: 18px 0 6px; }
+  p { color: #a9c3b4; margin: 0 0 24px; line-height: 1.45; }
+  a.boton { display: block; background: #16a34a; color: #fff; text-decoration: none; font-weight: 700; font-size: 19px; padding: 16px; border-radius: 14px; }
+  small { display: block; margin-top: 22px; color: #7f9a8b; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icono.svg" alt="">
+  <h1>Seguimiento y Control</h1>
+  <p id="msg">Tu seguimiento comercial.</p>
+  <a class="boton" id="abrir" href="https://script.google.com/macros/s/AKfycbxux0SMZxdzF46F12GGPoRU3gcqw_TxTXH1b4W0u_xYERR1xqMlIr31UfoLVbY61Zu_Kg/exec">Abrir la app</a>
+  <small>Para tenerla con el ícono verde en tu celular: en Chrome ⋮ → <i>Agregar a la pantalla principal</i>; en iPhone (Safari) Compartir → <i>Agregar a inicio</i>.</small>
+</main>
+<script>
+  // Desde el ícono de la pantalla de inicio (Android: start_url con ?abrir=1) entra directo a la app.
+  if (/[?&]abrir=1/.test(location.search)) { document.getElementById('msg').textContent = 'Abriendo…'; location.replace(document.getElementById('abrir').href); }
+</script>
+</body>
+</html>
