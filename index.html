@@ -6,6 +6,7 @@
 <title>Seguimiento y Control</title>
 <meta name="theme-color" content="#16a34a">
 <meta name="apple-mobile-web-app-title" content="Seguimiento">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="32x32" href="icono-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icono-16.png">
 <link rel="icon" type="image/svg+xml" href="icono.svg">
@@ -31,8 +32,9 @@
   <small>Para tenerla con el ícono verde en tu celular: en Chrome ⋮ → <i>Agregar a la pantalla principal</i>; en iPhone (Safari) Compartir → <i>Agregar a inicio</i>.</small>
 </main>
 <script>
-  // Desde el ícono de la pantalla de inicio (Android: start_url con ?abrir=1) entra directo a la app.
-  if (/[?&]abrir=1/.test(location.search)) { document.getElementById('msg').textContent = 'Abriendo…'; location.replace(document.getElementById('abrir').href); }
+  // Desde el ícono de la pantalla de inicio entra directo a la app: Android usa start_url (?abrir=1);
+  // iPhone abre el ícono en modo pantalla completa (navigator.standalone).
+  if (/[?&]abrir=1/.test(location.search) || window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) { document.getElementById('msg').textContent = 'Abriendo…'; location.replace(document.getElementById('abrir').href); }
 </script>
 </body>
 </html>
